@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login_and_reg.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1>Login</h1>
+<form method="POST">
+    {% csrf_token %}
+    <div class="login">
+            {{ login_form.as_p }}
+    </div>
+    <div class="button-wrapper">
+        <button type="submit" class="create_button">Login</button>
+    </div>
+</form>
+{% endblock %}

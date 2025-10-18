@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Nutrition summary
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/nutrition.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1>Your nutrition:</h1>
+    <h3>Calories: {{ remaining.calories_left }}</h3>
+    <h3>Protein: {{ remaining.protein_left }}</h3>
+    <h3>Fat: {{ remaining.fat_left }}</h3>
+    <h3>Carbohydrates: {{ remaining.carbs_left }}</h3>
+</div>
+{% endblock %}

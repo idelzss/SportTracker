@@ -1,0 +1,64 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+
+.container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+
+.schedule-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+
+
+
+
+.schedule-item .day {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #007bff;
+    margin-bottom: 8px;
+}
+
+
+.schedule-item .muscle {
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+
+.schedule-item .train {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+
+.schedule-item .exercise {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+
+.schedule-item a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+

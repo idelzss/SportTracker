@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+My schedule
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/schedule.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% for item in schedule %}
+        <div class="schedule-item">
+            <p class="day">Day: {{ item.day_on_week }}</p>
+            <p class="muscle">Muscle Group: {{ item.muscle_group }}</p>
+            <p class="train">Training: {{ item.training.train_name }}</p>
+            <p class="exercise">{{ item.training.exercise }}</p>
+            <p>
+                Video:
+                <a href="{{ item.training.video_URL }}" target="_blank">
+                    {{ item.training.video_URL }}
+                </a>
+            </p>
+        </div>
+    {% empty %}
+        <p>No schedule yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

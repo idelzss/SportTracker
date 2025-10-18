@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Add food form
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login_and_reg.css' %}">
+{% endblock %}
+
+{% block content %}
+<body>
+    <div class="container py-5">
+        <h1>Add food</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ nutrition_form }}
+        <div class="add_food_button">
+    <button class="btn-primary btn" type="submit">Create</button>
+            </div>
+    </form>
+    </div>
+</body>
+{% endblock %}

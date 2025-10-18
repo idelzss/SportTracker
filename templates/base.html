@@ -1,0 +1,82 @@
+{% load static %}
+{% load cache %}
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    {% block extra_css %} {% endblock %}
+
+</head>
+<body>
+    <header class="flex-grow-1 d-flex justify-content-center">
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="/main/" class="nav-link active" aria-current="page">Home</a></li>
+            <li class="nav-item"><a href="/add_food/" class="nav-link">Count nutrition</a></li>
+            <li class="nav-item"><a href="/creating_training_plan/" class="nav-link">Create Trane Plan</a></li>
+        </ul>
+        <div class="dropdown text-end">
+            <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw0QEBENEA8NDw0SDw0NEA4NDhAPDhISFRIWFhQRExYYHCggGBolGxMTITEhJSkrLi4uFx8zODMsNygtLisBCgoKBQUFDgUFDisZExkrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIAOEA4QMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABQYBAwQCB//EADQQAQACAAMFBQQKAwAAAAAAAAABAgMEEQUhMUFREjJhcYEikaGxEyMzQlJicsHR4YLw8f/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwD6IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPWHhWt3azPlDprs3Hn7mnnMQDkHXbZuPH3YnytDnxMC9e9W0ecbgeBhkAAAAAAAAAAAAAAAAAAAAAGaUm0xWN8zwBnCw7WmK1jWZ5fymcpsqsb7+1bpHd/tvyWTjDrpxtxtbrPTydUQDFaxG6IiI8NzOjIDGjE16748d70Aj81sylt9fZt4cPchsfAtSezaN/LpPktEw05nLVxKzWfSecT4ArI2Y+BNLTSeXPrHVrAAAAAAAAAAAAAAAAAAATGxctpH0s8Z3R5dUPEa7vRacCkVrFY5REA9xDIAAAAAAAj9rZbtU7Ud6u/wBOcIJbLV13TwVbHp2bWr0mY/gHgAAAAAAAAAAAAAAAAAG3KRriUj80LPCr5a2l6z+aFoiQZAAAAAAAAVzakfW29J+Cxq5tO2uLcHKAAAAAAAAAAAAAAAAABCz5TEi1ItHOIVhJ7FzOkzhTwnfWfnAJoAAAAAAAHnEvpEzPCNZVbFt2rTbrMylts5nSPo4nfPHwjohwAAAAAAAAAAAAAAAAAAYZidN8bp6gCd2fn4vHZndeN3n4w74VOJ9J8EnlNrTG68ax+KOIJoc+Dm8O/dtEz01iLe5vgGRhqxcxSnetEefEG5x57Oxhx1vPCP3lyZra/LDif1W/aEVe0zMzMzMzxmQL3m0zaZ1md8ywAAAAAAAAAAAAAAAAAAAAAAPeFg3v3a2n03A8Pdca8cL2jytLsw9lYs8ZrXz3y312N1v7oBGWx8SeN7z/AJS8Jadjfn98NOJsjEjhNbfAEcN2NlsSnerMeOmsNIMgAAAAAAAAAAAAAAAAAAANuXy18SdKx68IjzdWQ2bN/atrFOUc5TeFhxWNIiIjpAOHLbLpXSbe3b3V9zvpWI3RERHhuegAAAAHm0f7xcWY2Zh23xHYt1rw9Yd4Cs5nJ4mHxjWv4o4f00LXasTGk746IjPbM01vhxu4zX+ARYAAAAAAAAAAAAAAAMJTZuQ1+svE9njWs8/GWnZeT7du1Pcj4yn4gCGQAAAAAAAAAABFbT2frriUj2vvVjn4x4odbUJtbJdn6ysezPejpPUEaAAAAAAAAAAADD3hUm1orHGZ0eEtsTL8cSeXs1/f5gkstgxSsVjhHzbmIhkAAAAAAAAAAAAB5xKRaJiY1idz0Aq+bwZpaazy4eU8GpM7awNaxic67p8pQwAAAAAAAAAAMLNkcPs4da+ETPnO+Vdy9O1etetq/NaYBkAAAAAAAAAAAAAAAHjEw+1WazwmJhVbRMTMc43fFbVb2lTs4t/GYt74/wCg5gAAAAAAAAAb8h9rh/qhZQBkAAAAAAAAAAAAAAABX9sfa28qfIAcQAAAAAP/2Q=="
+                     width="32" height="32" alt="Avatar" class="avatar">
+            </a>
+            <ul class="dropdown-menu text-small">
+            {% if user.is_authenticated %}
+
+                {{ user.username }}
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/my_schedule/">My Training</a></li>
+                <li><a class="dropdown-item" href="/nutrition_summary/">My Nutrition today</a></li>
+                <li><hr class="dropdown-divider"></li>
+             {% endif %}
+                {% if not user.is_authenticated %}
+                    <li><a class="dropdown-item" href="/login/">Login</a></li>
+                    <li><a class="dropdown-item" href="/register/">Register</a></li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <li><a class="dropdown-item" href="/logout/">Sign out</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </header>
+    <main>
+    <section>
+        {% block content %} {% endblock %}
+    </section>
+    </main>
+    {% block footer %}
+    {% endblock %}
+<div class="footer_class">
+    <footer>
+    <div class="">
+        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+            <div class="col-md-4 d-flex align-items-center">
+                <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1" aria-label="Bootstrap">
+                    <svg class="bi" width="30" height="24" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg>
+                </a>
+                <span class="mb-3 mb-md-0 text-body-secondary"></span>
+            </div> <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3"><a class="text-body-secondary" href="#" aria-label="Instagram">
+                <svg class="bi" width="24" height="24" aria-hidden="true">
+                    <use xlink:href="#instagram"></use>
+                </svg>
+            </a>
+            </li>
+            <li class="ms-3"><a class="text-body-secondary" href="#" aria-label="Facebook">
+                <svg class="bi" width="24" height="24">
+                    <use xlink:href="#facebook"></use>
+                </svg>
+            </a>
+            </li>
+        </ul>
+        </footer>
+    </div>
+    </footer>
+</div>
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

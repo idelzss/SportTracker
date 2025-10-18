@@ -1,0 +1,31 @@
+ {% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login_and_reg.css' %}">
+{% endblock %}
+
+{% block content %}
+<body>
+    <div class="container py-5">
+        <h1>Register</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in register_form %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">{{ field.label }}</label>
+                    {{ field }}
+
+                </div>
+            {% endfor %}
+
+    <button class="btn-primary btn" type="submit">Register</button>
+    </form>
+    </div>
+</body>
+{% endblock %}
+

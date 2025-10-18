@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Schedule form
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login_and_reg.css' %}">
+    <link rel="stylesheet" href="{% static 'css/schedule_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<body>
+    <div class="container py-5">
+        <h1>Schedule</h1>
+    <form method="POST">
+  {% csrf_token %}
+
+  <p>Оберіть дні тренувань:</p>
+  {% for day in schedule_form.days %}
+      <label>{{ day.tag }} {{ day.choice_label }}</label>
+  {% endfor %}
+
+  <p>Оберіть групи м’язів:</p>
+  {% for group in schedule_form.muscle_groups %}
+      <label>{{ group.tag }} {{ group.choice_label }}</label>
+  {% endfor %}
+
+  <div class="button-wrapper">
+        <button type="submit" class="create_button">Сreate</button>
+    </div>
+</form>
+    </div>
+</body>
+{% endblock %}
